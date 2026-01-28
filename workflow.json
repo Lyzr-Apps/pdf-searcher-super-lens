@@ -1,0 +1,89 @@
+{
+  "workflow": {
+    "name": "Knowledge Search Workflow",
+    "description": "Single agent workflow for searching document knowledge base and providing answers with citations",
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "knowledge_search_agent",
+        "type": "Agent",
+        "label": "Knowledge Search Agent",
+        "nodeCategory": "agent",
+        "position": { "x": 400, "y": 200 },
+        "data": {
+          "agent_id": "697a41f10a1145d842b05bdf",
+          "agent_name": "Knowledge Search Agent",
+          "agent_role": "Knowledge Base Search Specialist",
+          "model": "gpt-4.1",
+          "provider": "OpenAI",
+          "temperature": 0.3,
+          "has_knowledge_base": true,
+          "rag_id": "697a41dd115a3970d17437be",
+          "rag_name": "documentknowledgebaseqw0j"
+        }
+      },
+      {
+        "id": "response_output",
+        "type": "Output",
+        "label": "Answer with Citations",
+        "nodeCategory": "end",
+        "position": { "x": 700, "y": 200 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "knowledge_search_agent"
+      },
+      {
+        "source": "knowledge_search_agent",
+        "target": "response_output"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "697a41f10a1145d842b05bdf",
+      "name": "Knowledge Search Agent",
+      "type": "Single",
+      "description": "Searches user's document knowledge base to answer queries accurately, retrieves relevant document chunks, synthesizes comprehensive answers with source citations, and suggests related follow-up questions",
+      "role": "Knowledge Base Search Specialist",
+      "goal": "Search the document knowledge base to provide accurate, well-cited answers to user queries and suggest relevant follow-up questions",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Search on Search Interface",
+      "has_knowledge_base": true,
+      "knowledge_base": {
+        "rag_id": "697a41dd115a3970d17437be",
+        "rag_name": "documentknowledgebaseqw0j",
+        "name": "document_knowledge_base",
+        "description": "Knowledge base for storing and searching PDF documents"
+      },
+      "response_schema_file": "response_schemas/knowledge_search_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "697a41dd115a3970d17437be",
+      "rag_name": "documentknowledgebaseqw0j",
+      "name": "document_knowledge_base",
+      "description": "Knowledge base for storing and searching PDF documents to answer user queries with accurate citations",
+      "used_by_agents": ["697a41f10a1145d842b05bdf"]
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-28T00:00:00Z",
+    "workflow_type": "single_agent",
+    "total_agents": 1,
+    "has_manager": false,
+    "has_knowledge_base": true
+  }
+}

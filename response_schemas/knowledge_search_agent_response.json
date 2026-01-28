@@ -1,0 +1,37 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "697a41f10a1145d842b05bdf",
+  "agent_purpose": "research",
+  "description": "Searches document knowledge base and returns answers with source citations and follow-up questions",
+  "response_schema": {
+    "answer": "string",
+    "sources": [
+      "any"
+    ],
+    "follow_up_questions": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "answer": "I couldn't find relevant information in the knowledge base for this query.",
+    "sources": [],
+    "follow_up_questions": [
+      "How do AI agents differ from traditional software programs?",
+      "What are common use cases for AI agents in industry?",
+      "What limitations or challenges do AI agents currently face?"
+    ]
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T17:06:46.474447",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "answer": "I couldn't find relevant information in the knowledge base for this query.",
+    "sources": [],
+    "follow_up_questions": [
+      "How do AI agents differ from traditional software programs?",
+      "What are common use cases for AI agents in industry?",
+      "What limitations or challenges do AI agents currently face?"
+    ]
+  },
+  "test_passed": false
+}
